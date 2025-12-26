@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>My Backup Notes — Safe & Simple</title>
+<style>
+  :root{
+    --bg:#0f1724;
+    --card:#0b1220aa;
+    --muted:#9aa6b2;
+    --accent:#7dd3fc;
+    --glass: rgba(255,255,255,0.03);
+    --radius:14px;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:
+      radial-gradient(800px 400px at 10% 10%, rgba(125,211,252,0.06), transparent 6%),
+      radial-gradient(600px 300px at 90% 90%, rgba(168,85,247,0.03), transparent 6%),
+      var(--bg);
+    color: #e6eef6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    line-height:1.4;
+    padding:28px;
+  }
+
+  .wrap{
+    max-width:980px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns: 1fr 360px;
+    gap:22px;
+    align-items:start;
+  }
+
+  header{
+    grid-column:1/-1;
+    display:flex;
+    gap:16px;
+    align-items:center;
+    margin-bottom:4px;
+  }
+  .logo{
+    width:56px;height:56px;border-radius:12px;
+    background:linear-gradient(135deg,var(--accent),#a855f7);
+    display:flex;align-items:center;justify-content:center;
+    font-weight:700;color:#072033;
+    box-shadow:0 6px 20px rgba(13,20,28,0.6);
+  }
+  h1{font-size:18px;margin:0}
+  p.lead{margin:0;color:var(--muted);font-size:13px}
+
+  /* main card */
+  .card{
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    border-radius:var(--radius);
+    padding:18px;
+    box-shadow: 0 6px 18px rgba(2,6,23,0.6);
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .main{
+    display:block;
+  }
+
+  .section{
+    margin-bottom:14px;
+  }
+  .section h2{font-size:15px;margin:0 0 8px 0}
+  .section .muted{color:var(--muted);font-size:13px;margin-bottom:10px}
+
+  .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:8px 10px;border-radius:999px;background:var(--glass);
+    color:var(--muted);font-size:13px;border:1px solid rgba(255,255,255,0.02)
+  }
+  .big{
+    font-size:13px;color:#cfeaf8;background:linear-gradient(90deg, rgba(125,211,252,0.06), rgba(168,85,247,0.02));padding:10px;border-radius:10px
+  }
+
+  /* editable area styling */
+  [contenteditable="true"]{
+    outline:none;
+    caret-color: var(--accent);
+  }
+  .editable{
+    background: rgba(255,255,255,0.02);
+    padding:12px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);
+    min-height:56px;
+  }
+
+  /* sidebar */
+  aside{
+    position:relative;
+  }
+  .sidebar-title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .btn{
+    display:inline-flex;gap:8px;align-items:center;padding:8px 12px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#a855f7);color:#042235;font-weight:600;border:none;cursor:pointer;
+    box-shadow:0 6px 18px rgba(34,197,94,0.06);
+    font-size:13px;
+  }
+  .ghost{
+    background:transparent;color:var(--muted);border:1px solid rgba(255,255,255,0.03);
+  }
+  .hint{font-size:12px;color:var(--muted);margin-top:8px}
+
+  footer{grid-column:1/-1;margin-top:6px;color:var(--muted);font-size:13px;text-align:center}
+
+  /* responsive */
+  @media (max-width:900px){
+    .wrap{grid-template-columns:1fr; padding-bottom:40px}
+    aside{order:2}
+  }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="logo">NB</div>
+      <div>
+        <h1 contenteditable="true">My Backup Notes</h1>
+        <p class="lead" contenteditable="true">A safe place for steps & info — edit anything, then click “Save page” to download your updated HTML copy.</p>
+      </div>
+    </header>
+
+    <main class="card main">
+      <section class="section">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <div class="pill">📱 iPhone backup plan</div>
+            <div style="font-size:12px;color:var(--muted);margin-top:6px">Editable fields — click and type</div>
+          </div>
+          <div class="pill">PC: <strong contenteditable="true">1 TB</strong></div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Quick summary</h2>
+        <div class="muted">Copy this checklist into your backup session so you don’t forget anything.</div>
+        <div class="grid-2" style="margin-top:10px">
+          <div class="big" contenteditable="true">
+            • Connect iPhone with cable<br>
+            • Open iTunes → Back Up Now<br>
+            • Confirm backup finished
+          </div>
+          <div class="big" contenteditable="true">
+            • Copy "MobileSync\Backup" folder if needed<br>
+            • Keep a second copy (external drive)<br>
+            • Test restore once in a while
+          </div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Details / Notes</h2>
+        <div class="muted">Write phone storage, estimated backup size, and important accounts.</div>
+        <div class="editable" contenteditable="true" id="notes">
+          Phone model: iPhone 17 Pro Max<br>
+          Storage used: 256 GB<br>
+          Estimated backup size: 50 GB<br>
+          Google account (for photos): you@gmail.com
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Contacts quick sync</h2>
+        <div class="muted">Optional free sync to save your contacts instantly.</div>
+        <div class="editable" contenteditable="true" style="margin-top:8px">
+          Steps: Settings → Contacts → Accounts → Add account → Gmail → turn on "Contacts"
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Photos checklist</h2>
+        <div class="muted">If you prefer extra safety, follow these free options.</div>
+        <div style="display:flex;gap:8px;margin-top:10px">
+          <div class="pill">Google Photos</div>
+          <div class="pill">OneDrive</div>
+          <div class="pill">Local copy to PC</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <h2>Editable backup log</h2>
+        <div class="muted">Add timestamps each time you back up.</div>
+        <div class="editable" contenteditable="true" id="log" style="min-height:90px">
+          • 2025-12-03 — Full iTunes backup (50 GB) — OK
+        </div>
+      </section>
+    </main>
+
+    <aside class="card">
+      <div class="sidebar-title">
+        <div>
+          <strong>Actions</strong><br>
+          <span class="hint">Save or reset your note</span>
+        </div>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:10px">
+        <button class="btn" id="saveBtn">💾 Save page</button>
+        <button class="btn ghost" id="downloadTxt">📄 Download notes (TXT)</button>
+        <button class="btn ghost" id="resetBtn">♻️ Reset sample text</button>
+      </div>
+
+      <div style="margin-top:14px">
+        <h3 style="margin:0 0 8px 0">Tips</h3>
+        <div class="muted" style="font-size:13px">
+          • Use a good cable for faster transfer.<br>
+          • Keep your PC plugged in while copying large files.<br>
+          • Make a second copy on an external drive for extra safety.
+        </div>
+      </div>
+    </aside>
+
+    <footer class="muted">Tip: content is editable — click any text area to change it. When ready, press “Save page” to download your custom HTML copy.</footer>
+  </div>
+
+<script>
+  // Save current page content as an HTML file for download
+  const saveBtn = document.getElementById('saveBtn');
+  saveBtn.addEventListener('click', ()=>{
+    const html = '<!doctype html>\\n' + document.documentElement.outerHTML;
+    const blob = new Blob([html], {type: 'text/html'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    const name = prompt('Filename to save as (include .html):', 'my-backup-note.html') || 'my-backup-note.html';
+    a.download = name;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // Download plain text notes (gathers selected editable areas)
+  document.getElementById('downloadTxt').addEventListener('click', ()=>{
+    const parts = [];
+    const title = document.querySelector('h1').innerText.trim();
+    parts.push(title + '\\n\\n');
+    const notes = document.getElementById('notes').innerText.trim();
+    parts.push('Notes:\\n' + notes + '\\n\\n');
+    const log = document.getElementById('log').innerText.trim();
+    parts.push('Backup Log:\\n' + log + '\\n\\n');
+    const txt = parts.join('');
+    const blob = new Blob([txt], {type:'text/plain'});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = (title.replace(/\\s+/g,'_') || 'notes') + '.txt';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  });
+
+  // Reset sample text to the original example
+  document.getElementById('resetBtn').addEventListener('click', ()=>{
+    if(!confirm('Reset the sample text to defaults? This will overwrite current editable sections.')) return;
+    document.querySelector('h1').innerText = 'My Backup Notes';
+    document.querySelector('.lead').innerText = 'A safe place for steps & info — edit anything, then click “Save page” to download your updated HTML copy.';
+    document.getElementById('notes').innerHTML = 'Phone model: iPhone 13 Pro Max<br>Storage used: 128 GB<br>Estimated backup size: 50 GB<br>Google account (for photos): you@gmail.com';
+    document.getElementById('log').innerHTML = '• 2025-12-03 — Full iTunes backup (50 GB) — OK';
+  });
+
+  // Small UX: when user edits, store in localStorage (so browser keeps it between refreshes)
+  ['notes','log'].forEach(id=>{
+    const el = document.getElementById(id);
+    // restore
+    const saved = localStorage.getItem('backup_note_' + id);
+    if(saved) el.innerHTML = saved;
+    // save on input
+    el.addEventListener('input', () => {
+      localStorage.setItem('backup_note_' + id, el.innerHTML);
+    });
+  });
+</script>
+</body>
+</html>
